@@ -1,0 +1,25 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #263b32;
+}
+
+header {
+    background: #164e43;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.task-section {
+    margin: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+}

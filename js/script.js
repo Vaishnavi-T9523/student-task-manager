@@ -1,0 +1,1 @@
+console.log("Student Task Manager is ready!");
