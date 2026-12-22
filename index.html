@@ -6,28 +6,305 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Task Manager</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
+
 <body>
 
-    <header>
-        <h1>Student Task Manager</h1>
-        <p>Organize your studies, achieve your goals.</p>
-    </header>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
 
-    <main>
-        <section class="task-section">
-            <h2>My Tasks</h2>
+    <div class="logo">🎓 Student Manager</div>
 
-            <input type="text" id="taskInput"
-                   placeholder="Enter your task">
+    <nav>
+        <button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="nav" data-page="tasks">📋 My Tasks</button>
+        <button class="nav" data-page="calendar">📅 Calendar</button>
+        <button class="nav" data-page="focus">🍅 Focus Timer</button>
+        <button class="nav" data-page="notes">📝 Study Notes</button>
+        <button class="nav" data-page="analytics">📊 Analytics</button>
+        <button class="nav" data-page="achievements">🏆 Achievements</button>
+        <button class="nav" data-page="settings">⚙️ Settings</button>
+    </nav>
 
-            <button id="addBtn">Add Task</button>
+</aside>
 
-            <ul id="taskList"></ul>
-        </section>
-    </main>
+<!-- MAIN CONTENT -->
+<main class="main">
 
-    <script src="js/script.js"></script>
+<header class="header">
+    <div>
+        <button id="menuBtn">☰</button>
+        <h1 id="pageTitle">Dashboard</h1>
+    </div>
+
+    <button id="themeBtn">🌙 Dark Mode</button>
+</header>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+    <div class="hero">
+        <h1 id="welcome">Welcome, Student!</h1>
+        <p>Your personal academic productivity dashboard.</p>
+        <p id="quote">Small steps create big achievements.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <span>Total Tasks</span>
+            <strong id="total">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Pending</span>
+            <strong id="pending">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Completed</span>
+            <strong id="completed">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Activity Streak</span>
+            <strong id="streak">0</strong>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>🎯 Overall Progress</h2>
+        <p id="progressText">0% completed</p>
+        <div class="track">
+            <div class="fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>📅 Upcoming Tasks</h2>
+            <div id="upcoming"></div>
+        </div>
+
+        <div class="card">
+            <h2>⭐ Student Level</h2>
+            <h1 id="level">Level 1</h1>
+            <p id="xp">0 XP</p>
+            <div class="track">
+                <div class="fill" id="xpBar"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TASK MANAGEMENT -->
+<section class="page" id="tasks">
+
+    <div class="card">
+
+        <h2 id="taskFormTitle">➕ Create Task</h2>
+
+        <form id="taskForm">
+
+            <label for="taskName">Task Name</label>
+            <input id="taskName" required placeholder="Enter task name">
+
+            <label for="subject">Subject</label>
+            <input id="subject" required placeholder="Enter subject">
+
+            <div class="grid">
+
+                <div>
+                    <label for="deadline">Deadline</label>
+                    <input type="date" id="deadline" required>
+                </div>
+
+                <div>
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label for="status">Status</label>
+            <select id="status">
+                <option value="todo">To Do</option>
+                <option value="doing">In Progress</option>
+                <option value="done">Completed</option>
+            </select>
+
+            <button type="submit">Save Task</button>
+            <button type="button" id="cancelEdit" class="gray" hidden>Cancel</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>📋 All Tasks</h2>
+
+        <input id="search" placeholder="Search tasks or subjects">
+
+        <select id="filter">
+            <option value="all">All Status</option>
+            <option value="todo">To Do</option>
+            <option value="doing">In Progress</option>
+            <option value="done">Completed</option>
+            <option value="overdue">Overdue</option>
+        </select>
+
+        <div id="taskList"></div>
+
+    </div>
+
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="calendar">
+
+    <div class="card">
+
+        <div class="actions">
+            <button id="prevMonth">◀</button>
+            <h2 id="monthTitle">Calendar</h2>
+            <button id="nextMonth">▶</button>
+        </div>
+
+        <div class="calendar" id="calendarGrid"></div>
+
+    </div>
+
+</section>
+
+<!-- FOCUS TIMER -->
+<section class="page" id="focus">
+
+    <div class="card center">
+
+        <h2>🍅 Pomodoro Focus Timer</h2>
+        <p>Focus on your studies without distractions.</p>
+
+        <div class="actions center">
+            <button id="studyMode">25 min Study</button>
+            <button id="breakMode" class="green">5 min Break</button>
+        </div>
+
+        <div class="timer" id="timer">25:00</div>
+
+        <div class="actions center">
+            <button id="startTimer" class="green">▶ Start</button>
+            <button id="pauseTimer" class="orange">⏸ Pause</button>
+            <button id="resetTimer" class="red">↻ Reset</button>
+        </div>
+
+        <p id="sessions">Completed study sessions: 0</p>
+
+    </div>
+
+</section>
+
+<!-- STUDY NOTES -->
+<section class="page" id="notes">
+
+    <div class="card">
+
+        <h2>📝 Study Notes</h2>
+
+        <form id="noteForm">
+
+            <label for="noteTitle">Note Title</label>
+            <input id="noteTitle" required placeholder="Enter topic">
+
+            <label for="noteSubject">Subject</label>
+            <input id="noteSubject" required placeholder="Enter subject">
+
+            <label for="noteBody">Notes</label>
+            <textarea id="noteBody" rows="6" required placeholder="Write your notes..."></textarea>
+
+            <button type="submit">Save Note</button>
+            <button type="button" id="cancelNote" class="gray" hidden>Cancel</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+        <h2>Saved Notes</h2>
+        <div id="noteList"></div>
+    </div>
+
+</section>
+
+<!-- ANALYTICS -->
+<section class="page" id="analytics">
+
+    <div class="card">
+        <h2>📊 Subject-wise Performance</h2>
+        <div id="subjectChart"></div>
+    </div>
+
+    <div class="card">
+        <h2>📈 Productivity Summary</h2>
+        <div id="summary"></div>
+    </div>
+
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="page" id="achievements">
+
+    <div class="card">
+        <h2>🏆 Achievement Badges</h2>
+        <div class="badges" id="badgeList"></div>
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+
+    <div class="card">
+
+        <h2>⚙️ Student Profile</h2>
+
+        <form id="profileForm">
+
+            <label for="studentName">Student Name</label>
+            <input id="studentName" required>
+
+            <label for="goal">Daily Study Goal (minutes)</label>
+            <input type="number" id="goal" min="1" max="1440" required>
+
+            <button type="submit">Save Profile</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>💾 Data Backup</h2>
+
+        <button id="exportBtn">Export Data</button>
+
+        <label for="importFile">Import Backup</label>
+        <input type="file" id="importFile" accept=".json">
+
+    </div>
+
+</section>
+
+</main>
+
 </body>
 </html>
-
